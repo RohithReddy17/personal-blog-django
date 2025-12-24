@@ -1,0 +1,157 @@
+/* /* @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Open Sans', 'Lato', sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Lato', sans-serif;
+  font-weight: bold;
+}
+
+#main-navigation {
+  width: 100%;
+  height: 5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10%;
+  position: fixed; 
+  top: 0;
+  left: 0;
+  z-index: 100;
+  background-color: rgba(0, 0, 0, 0.8); 
+}
+
+#main-navigation a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+}
+
+#main-navigation a:hover,
+#main-navigation a:active {
+  color: #cf79f1;
+}
+
+#main-navigation h1 a:hover,
+#main-navigation h1 a:active {
+  color: white;
+}  */ 
+
+
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Open Sans', 'Lato', sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: 'Lato', sans-serif;
+  font-weight: bold;
+}
+
+/* --- NAVIGATION BAR CHANGES START HERE --- */
+
+#main-navigation {
+  width: 100%;
+  height: 5rem;
+  
+  /* This separates the items to Left and Right */
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+
+  /* Keeps the content away from the very edge */
+  padding: 0 10%; 
+
+  /* Fixes the nav bar to the top of the screen */
+  position: absolute; 
+  top: 0;
+  left: 0;
+
+  /* Makes the background blend (transparent) */
+  background-color: transparent; 
+  
+  /* Ensures Nav stays on top of everything else */
+  z-index: 100; 
+}
+
+/* Removing default margin from h1 ensures it aligns perfectly in the center */
+#main-navigation h1 {
+  margin: 0;
+  font-size: 1.8rem; 
+}
+
+#main-navigation a {
+  text-decoration: none;
+  color: white; /* White text */
+  font-weight: bold;
+  /* Adds a small shadow so text is readable if you scroll over white areas */
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5); 
+}
+
+#main-navigation a:hover,
+#main-navigation a:active {
+  color: #cf79f1; /* Light purple on hover */
+}
+
+
+#main-navigation nav {
+  display: flex;
+  gap: 2rem; /* This adds 2rem (approx 32px) of space between the links */
+}
+
+/* --- NAVIGATION BAR CHANGES END HERE --- */
+
+.add-post-btn {
+  /* Fix position to the screen */
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  
+  /* Shape and Size */
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%; /* Makes it a perfect circle */
+  
+  /* Color (Matches your theme) */
+  background-color: #6305dd;
+  color: white;
+  
+  /* Text Alignment */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.5rem;
+  text-decoration: none;
+  font-weight: bold;
+  
+  /* Shadow for 3D effect */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  z-index: 1000; /* Ensures it sits on top of everything */
+}
+
+.add-post-btn:hover {
+  background-color: #4f03b3;
+  transform: scale(1.1); /* Grows slightly on hover */
+}

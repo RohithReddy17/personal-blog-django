@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit Post{% endblock %}
+
+{% block css_files %}
+  <link rel="stylesheet" href="{% static "blog/create-post.css" %}">
+{% endblock %}
+
+{% block content %}
+<section id="create-post"> <h2>Edit Post Content</h2>
+  
+  <form method="POST">
+    {% csrf_token %}
+    
+    {% for field in form %}
+      <div class="form-control {% if field.errors %}invalid{% endif %}">
+        {{ field.label_tag }}
+        {{ field }}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    
+    <button>Save Changes</button>
+  </form>
+</section>
+{% endblock %}

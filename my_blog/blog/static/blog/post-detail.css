@@ -1,0 +1,343 @@
+body {
+  background-color: #e7e7e7;
+}
+
+#main-navigation {
+  background-color: #390281;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+#summary {
+  margin: 8rem auto 3rem auto;
+  padding: 2rem;
+  width: 90%;
+  max-width: 90rem;
+  border-radius: 16px;
+  background-color: #5706c0;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  height: 22rem;
+}
+
+#summary h2 {
+  color: white;
+  font-size: 4.5rem;
+  margin-bottom: 0.25rem;
+}
+
+#summary article {
+  position: absolute;
+  top: 2rem;
+  right: 3rem;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  text-align: right;
+  color: white;
+}
+
+#summary article img {
+  width: 12rem;
+  height: 12rem;
+  border-radius: 12px;
+  transform: rotateZ(5deg);
+  border: 5px solid white;
+  margin-bottom: 1rem;
+}
+
+#summary address {
+  font-weight: bold;
+}
+
+#summary a {
+  color: white;
+  text-decoration: none;
+}
+
+#summary time {
+  font-weight: bold;
+} 
+
+main {
+  width: 90%;
+  max-width: 90rem;
+  margin: 3rem auto;
+  background-color: white;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.tag {
+  background-color: white;
+  color: #390281;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+/* --- Comment Section Container --- */
+#comment-form {
+  background-color: #f0f0f0; /* Light grey to separate it from the post */
+  padding: 2rem;
+  border-radius: 12px;
+  margin: 3rem auto; /* Spacing from the article above */
+  max-width: 800px;  /* Keeps the form from getting too wide on large screens */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e1e1e1;
+}
+
+#comment-form h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #333;
+  font-size: 2rem;
+}
+
+/* --- The Form Layout --- */
+.form-control {
+  margin-bottom: 1.5rem; /* Space between fields */
+}
+
+/* --- Labels --- */
+.form-control label {
+  display: block; /* Forces label to sit above the input */
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: #444;
+  font-size: 1rem;
+}
+
+/* --- Inputs and Textarea --- */
+.form-control input,
+.form-control textarea {
+  display: block;
+  width: 100%; /* Makes inputs fill the container */
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #333;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Styling specifically for the Message box */
+.form-control textarea {
+  resize: vertical; /* Allows user to drag height, but not width */
+  min-height: 150px; /* Sets a comfortable default height */
+}
+
+/* --- Focus State (When user clicks inside) --- */
+.form-control input:focus,
+.form-control textarea:focus {
+  outline: none;
+  border-color: #6305dd; /* Your blog's purple theme color */
+  background-color: #fcfaff; /* Very subtle purple tint */
+  box-shadow: 0 0 0 4px rgba(99, 5, 221, 0.1); /* Soft glow effect */
+}
+
+/* --- Submit Button --- */
+#comment-form button {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  font: inherit;
+  font-weight: bold;
+  font-size: 1.1rem;
+  background-color: #6305dd; /* Theme Purple */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 1rem;
+}
+
+#comment-form button:hover {
+  background-color: #4f03b3; /* Darker purple on hover */
+}
+
+/* --- Error States (Based on your template logic) --- */
+
+/* 1. Change border color if field is invalid */
+.form-control.invalid input,
+.form-control.invalid textarea {
+  border-color: #dc3545; /* Red */
+  background-color: #fff8f8;
+}
+
+/* 2. Change label color if invalid */
+.form-control.invalid label {
+  color: #dc3545;
+}
+
+/* 3. Styling the {{ field.errors }} list provided by Django */
+.form-control ul.errorlist {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0 0;
+  color: #dc3545;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* --- Comments Section Container --- */
+#comments {
+  max-width: 800px; /* Matches the form width */
+  margin: 3rem auto;
+  padding: 0 2rem; /* Adds side padding so it doesn't touch mobile screen edges */
+}
+
+/* --- The List (Resetting defaults) --- */
+#comments ul {
+  list-style: none; /* Removes the bullet points */
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Individual Comment Card --- */
+#comments li {
+  background-color: white;
+  border: 1px solid #e1e1e1;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem; /* Space between comments */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* Very subtle shadow for depth */
+  
+  /* Optional: Adds a tiny animation when you hover over a comment */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#comments li:hover {
+  transform: translateY(-2px); /* Moves up slightly */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- User Name (The <h2>) --- */
+#comments h2 {
+  font-size: 1.1rem; /* H2 is usually too big, so we scale it down */
+  font-weight: bold;
+  color: #6305dd; /* Using your brand/theme purple */
+  margin: 0 0 0.5rem 0; /* Spacing below the name */
+  text-transform: capitalize; /* Capitalizes names (e.g., "john" -> "John") */
+  border-bottom: 1px solid #f0f0f0; /* A faint line separating name and text */
+  padding-bottom: 0.5rem;
+}
+
+/* --- Comment Body (The <p>) --- */
+#comments p {
+  font-size: 1rem;
+  line-height: 1.6; /* Increases line height for better readability */
+  color: #444;
+  margin: 0;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+  #comments {
+    padding: 0 1rem;
+  }
+  
+  #comments li {
+    padding: 1rem;
+  }
+}
+
+/* --- Read Later Container --- */
+#read-later {
+  display: flex;
+  justify-content: flex-start; /* CHANGED: Moves button to the LEFT */
+  align-items: center;
+  margin: 2rem 0; 
+  padding: 1.5rem 0; /* Vertical padding */
+  border-top: 1px solid #e1e1e1; /* Adds a line separating it from tags */
+  border-bottom: 1px solid #e1e1e1; /* Optional: Adds a line below it too */
+}
+
+/* --- The Button Itself --- */
+#read-later button {
+  background-color: white;
+  color: #6305dd; 
+  border: 2px solid #6305dd;
+  padding: 0.8rem 2rem;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+#read-later button:hover {
+  background-color: #6305dd;
+  color: white;
+  box-shadow: 0 4px 10px rgba(99, 5, 221, 0.3);
+}
+
+/* --- Floating Edit Button --- */
+.edit-post-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  
+  background-color: #ffffff; /* White background for contrast */
+  color: #6305dd; /* Purple Icon */
+  border: 2px solid #6305dd; /* Purple Border */
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem; /* Size of the pen icon */
+  text-decoration: none;
+  
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.edit-post-btn:hover {
+  background-color: #6305dd; /* Fills with purple on hover */
+  color: white; /* Icon turns white */
+  transform: scale(1.1) rotate(15deg); /* Fun rotation effect */
+  box-shadow: 0 6px 20px rgba(99, 5, 221, 0.4);
+}
+
+/* --- Floating Delete Button --- */
+.delete-post-btn {
+  /* Position: Fixed to screen, but higher up than the Edit button */
+  position: fixed;
+  bottom: 7rem; /* 2rem (Edit Btn) + 4rem (Height) + 1rem (Gap) */
+  right: 2rem;
+  
+  /* Shape and Size */
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  
+  /* Colors: Red for Danger */
+  background-color: #ffffff; 
+  color: #dc3545; 
+  border: 2px solid #dc3545; 
+  
+  /* Centering */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem; 
+  text-decoration: none;
+  
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.delete-post-btn:hover {
+  background-color: #dc3545; /* Fills red on hover */
+  color: white; 
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+}

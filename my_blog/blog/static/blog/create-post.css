@@ -1,0 +1,204 @@
+/* =========================================
+   1. HEADER FIX (Solid Purple & High Z-Index)
+   ========================================= */
+#main-navigation {
+  background-color: #6305dd;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000; /* Forces header to stay on top of everything */
+}
+
+/* =========================================
+   2. PAGE LAYOUT
+   ========================================= */
+body {
+  background-color: #f0ebf8; /* Slightly darker background for contrast */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#create-post {
+  /* --- COLOR MATCHING UI --- */
+  background-color: #fdfaff; /* Very light lavender-white tint */
+  border: 1px solid #eaddf5; /* Subtle purple border */
+  
+  /* --- MEDIUM SIZE --- */
+  width: 90%;
+  max-width: 700px; /* Medium width (Not too small, not too wide) */
+  
+  /* --- FIX OVERLAP (Increased Spacing) --- */
+  margin: 14rem auto 5rem auto; 
+  
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(99, 5, 221, 0.08); /* Purple-tinted shadow */
+  position: relative;
+  overflow: hidden;
+}
+
+/* The decorative top bar */
+#create-post::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(to right, #6305dd, #a74bf2);
+}
+
+#create-post h2 {
+  text-align: center;
+  color: #333;
+  font-size: 2.2rem;
+  margin-bottom: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* =========================================
+   3. FORM FIELDS
+   ========================================= */
+.form-control {
+  margin-bottom: 1.8rem; /* Comfortable spacing */
+}
+
+.form-control label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: #555;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Inputs styling */
+.form-control input[type="text"],
+.form-control textarea,
+.form-control select {
+  width: 100%;
+  padding: 1rem; /* Generous padding */
+  font-size: 1.05rem;
+  font-family: 'Open Sans', sans-serif;
+  color: #333;
+  
+  /* White input background to contrast with the lavender card */
+  background-color: #ffffff; 
+  border: 2px solid #eee;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.form-control textarea {
+  min-height: 200px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-control input:focus,
+.form-control textarea:focus,
+.form-control select:focus {
+  outline: none;
+  border-color: #6305dd;
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(99, 5, 221, 0.1);
+}
+
+/* =========================================
+   4. FILE UPLOAD
+   ========================================= */
+.form-control input[type="file"] {
+  background-color: #ffffff;
+  border: 2px dashed #dcd0f0;
+  padding: 2rem; /* Larger drop zone */
+  text-align: center;
+  cursor: pointer;
+  height: auto;
+  font-size: 1rem;
+}
+
+.form-control input[type="file"]:hover {
+  border-color: #6305dd;
+  background-color: #f3e9ff;
+}
+
+.form-control select {
+  min-height: 120px;
+}
+
+/* =========================================
+   5. BUTTON STYLING
+   ========================================= */
+#create-post button {
+  display: block;
+  /* Medium sized button, centered */
+  width: 50%; 
+  min-width: 250px; 
+  margin: 3rem auto 0 auto;
+  
+  padding: 1.2rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  
+  background: linear-gradient(to bottom right, #6305dd, #9c27b0);
+  box-shadow: 0 4px 15px rgba(99, 5, 221, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#create-post button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(99, 5, 221, 0.5);
+}
+
+#create-post button:active {
+  transform: translateY(1px);
+}
+
+/* =========================================
+   6. ERROR STATES
+   ========================================= */
+.form-control.invalid input,
+.form-control.invalid textarea {
+  border-color: #ff4757;
+  background-color: #fff5f6;
+}
+
+.form-control.invalid label {
+  color: #ff4757;
+}
+
+.errorlist {
+  color: #ff4757;
+  list-style: none;
+  padding: 0;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  #create-post {
+    margin-top: 8rem;
+    padding: 1.5rem;
+    width: 95%; /* Full width on mobile */
+  }
+  
+  #create-post button {
+    width: 100%; /* Full width button on mobile */
+  }
+}
+
+/* Styling for the help text (e.g. "Separate with commas...") */
+.form-control .help-text {
+  font-size: 0.85rem;
+  color: #888;
+  margin-top: 0.5rem;
+  font-style: italic;
+}

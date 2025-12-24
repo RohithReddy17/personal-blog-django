@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+  Create New Post
+{% endblock %}
+
+{% block css_files %}
+  <link rel="stylesheet" href="{% static "blog/create-post.css" %}">
+{% endblock %}
+
+{% block content %}
+<section id="create-post">
+  <h2>Write a New Post</h2>
+  
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    {% for field in form %}
+      <div class="form-control {% if field.errors %}invalid{% endif %}">
+        
+        {{ field.label_tag }}
+        
+        {{ field }}
+        
+        {{ field.errors }}
+        
+        {% if field.help_text %}
+          <small style="color: #888; display: block; margin-top: 5px;">{{ field.help_text }}</small>
+        {% endif %}
+      </div>
+    {% endfor %}
+    
+    <button type="submit">Publish Post</button>
+  </form>
+</section>
+{% endblock %}

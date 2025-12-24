@@ -1,0 +1,86 @@
+/* --- 1. Fix the "Overall White" Look --- */
+/* We target body specifically for this page to give it contrast */
+body {
+  background-color: #f7f5fc; /* Very light purple-grey background */
+  min-height: 100vh;
+}
+
+/* --- Page Container --- */
+#stored-posts {
+  max-width: 900px;
+  margin: 8rem auto 3rem auto; /* Top margin for fixed nav */
+  padding: 0 2rem;
+}
+
+/* --- 2. Add a Styled Header --- */
+/* Since there isn't an H1 in the HTML snippet you showed, 
+   I assume you might add one, or we style the Section title if it exists. 
+   If not, the cards will still look great. */
+
+/* --- No Posts Message --- */
+#stored-posts p {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #888;
+  margin-top: 5rem;
+  font-weight: 300;
+}
+
+/* --- The List --- */
+#stored-posts ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid; /* Using Grid for a better layout */
+  grid-template-columns: 1fr; /* Single column */
+  gap: 1.5rem; /* Space between cards */
+}
+
+/* --- 3. Premium Card Design --- */
+#stored-posts li {
+  background-color: white; /* White card */
+  border-radius: 12px;
+  overflow: hidden; /* Keeps content inside rounded corners */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Soft, modern shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-left: 6px solid #6305dd; /* A purple accent strip on the left */
+}
+
+/* --- Card Hover Effect --- */
+#stored-posts li:hover {
+  transform: translateY(-5px); /* Moves up */
+  box-shadow: 0 10px 25px rgba(99, 5, 221, 0.15); /* Purple shadow glow */
+}
+
+/* --- The Link Styling --- */
+#stored-posts a {
+  display: block; /* Makes the whole card clickable area */
+  padding: 2rem;
+  text-decoration: none;
+  color: #333;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+#stored-posts a:hover {
+  color: #6305dd;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+  #stored-posts {
+    margin-top: 6rem;
+    padding: 0 1rem;
+  }
+  
+  #stored-posts a {
+    font-size: 1.3rem;
+    padding: 1.5rem;
+  }
+}
+
+/* --- Fix Navigation Bar for this page --- */
+#main-navigation {
+  background-color: #6305dd; /* Theme Purple */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Adds a nice shadow */
+}
